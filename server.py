@@ -32,9 +32,10 @@ class Handler(BaseHTTPRequestHandler):
         path=urlsplit(self.path).path
         if path=='/':
             data=(ROOT/'index.html').read_bytes(); kind='text/html; charset=utf-8'
-        elif path.startswith('/ghost/'):
+        elif path.startswith(('/ghost/','/brand/')):
             asset=(ROOT/path.lstrip('/')).resolve()
-            if not asset.is_relative_to((ROOT/'ghost').resolve()) or not asset.is_file():
+            folder=path.strip('/').split('/')[0]
+            if not asset.is_relative_to((ROOT/folder).resolve()) or not asset.is_file():
                 self.send_error(404); return
             data=asset.read_bytes()
             kind=mimetypes.guess_type(str(asset))[0] or 'application/octet-stream'
@@ -55,7 +56,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Content-Type',kind)
         self.send_header('Content-Length',str(len(data)))
         self.send_header('X-Robots-Tag','noindex, nofollow')
-        self.send_header('Cache-Control','no-cache' if path=='/' or path.startswith('/ghost/') or 'javascript' in kind else 'public, max-age=86400')
+        self.send_header('Cache-Control','no-cache' if path=='/' or path.startswith(('/ghost/','/brand/')) or 'javascript' in kind else 'public, max-age=86400')
         self.send_header('Content-Security-Policy',"default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://huly.io; font-src 'self' data:; connect-src 'self' https://unpkg.com; worker-src 'self' blob:; frame-src 'none'; media-src 'self' blob: https://huly.io")
         self.end_headers()
         if write: self.wfile.write(data)
