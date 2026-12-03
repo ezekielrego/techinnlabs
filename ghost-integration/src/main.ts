@@ -20,6 +20,7 @@ async function mount() {
   layer.className = 'ghost-hero';
   layer.setAttribute('aria-hidden', 'true');
   hero.append(layer);
+  hero.dataset.ghostState = 'loading';
   try {
     const bustData = await loadParticles();
     if (!layer.isConnected) return;
@@ -27,10 +28,11 @@ async function mount() {
       container: layer,
       bustData,
       reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
-      onReady: () => { layer.classList.add('ghost-ready'); },
+      onReady: () => { layer.classList.add('ghost-ready'); requestAnimationFrame(() => { hero.dataset.ghostState = 'ready'; }); },
     });
     window.addEventListener('pagehide', event => { if (!event.persisted) stop(); }, {once:true});
   } catch (error) {
+    hero.dataset.ghostState = 'failed';
     layer.remove();
     console.warn('Hero character unavailable', error);
   }
