@@ -2,6 +2,10 @@
 if(window.__techinnLogoMounted)return;window.__techinnLogoMounted=true;
 const fit=()=>{
 const img=document.querySelector('header a[href="/"] > img');
+document.querySelectorAll('link[rel="icon"],link[rel="shortcut icon"]').forEach(icon=>{
+if(!icon.href.includes('/brand/favicon.svg'))icon.href='/brand/favicon.svg';
+icon.type='image/svg+xml';icon.sizes='any';
+});
 if(!img)return;
 if(!img.src.includes('/brand/logo.svg'))img.src='/brand/logo.svg';
 if(img.alt!=='Techinn Labs')img.alt='Techinn Labs';
