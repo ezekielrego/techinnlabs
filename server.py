@@ -35,7 +35,11 @@ class Handler(BaseHTTPRequestHandler):
         elif path=='/health':
             data=b'ok'; kind='text/plain'
         elif path.startswith(('/_next/','/images/','/videos/','/fonts/','/animations/','/favicon/','/rive/','/assets/','/lottie/','/models/','/textures/')) or path.endswith(('.riv','.wasm','.webm','.mp4','.json','.png','.jpg','.webp','.svg','.avif','.woff2','.glb')):
-            try: data,kind=fetch(self.path)
+            try:
+                data,kind=fetch(self.path)
+                if 'javascript' in kind:
+                    # The hero's pointer coordinates must follow its mirrored stage.
+                    data=data.replace(b'A.clientX-e.left>=0&&g({x:A.clientX-e.left,y:A.clientY-e.top})',b'e.right-A.clientX>=0&&g({x:e.right-A.clientX,y:A.clientY-e.top})')
             except Exception as e:
                 print('Asset fetch failed:',self.path,str(e),flush=True)
                 self.send_error(502,'Asset unavailable'); return
@@ -45,7 +49,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Content-Type',kind)
         self.send_header('Content-Length',str(len(data)))
         self.send_header('X-Robots-Tag','noindex, nofollow')
-        self.send_header('Cache-Control','no-cache' if path=='/' else 'public, max-age=86400')
+        self.send_header('Cache-Control','no-cache' if path=='/' or 'javascript' in kind else 'public, max-age=86400')
         self.send_header('Content-Security-Policy',"default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://huly.io; font-src 'self' data:; connect-src 'self' https://unpkg.com; worker-src 'self' blob:; frame-src 'none'; media-src 'self' blob: https://huly.io")
         self.end_headers()
         if write: self.wfile.write(data)
