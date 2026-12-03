@@ -1,0 +1,24 @@
+/* The hero is mirrored; counter-mirror the new layer into screen coordinates. */
+.hero .ghost-hero {
+  position:absolute;
+  left:3%;
+  top:345px;
+  width:53%;
+  height:460px;
+  z-index:6;
+  transform:scaleX(-1);
+  pointer-events:none;
+  opacity:0;
+  transition:opacity 1.4s ease;
+  mask-image:radial-gradient(ellipse 52% 53% at 50% 43%,#000 34%,transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 52% 53% at 50% 43%,#000 34%,transparent 100%);
+}
+.hero .ghost-hero.ghost-ready { opacity:.62; }
+.hero .ghost-hero canvas { display:block;width:100%;height:100%; }
+/* Keep the product preview and copy above the atmospheric character. */
+.hero img[src*="hero-illustration"] { z-index:10; }
+@media(max-width:1279px) { .hero .ghost-hero {top:270px;left:2%;height:390px;width:57%;} }
+@media(max-width:1023px) { .hero .ghost-hero {top:230px;left:0;height:330px;width:60%;} }
+@media(max-width:767px) { .hero .ghost-hero {top:250px;left:0;width:78%;height:220px;} .hero .ghost-hero.ghost-ready {opacity:.4;} }
+@media(prefers-reduced-motion:reduce) { .hero .ghost-hero {transition:none;} }
+.hero > .container > div:nth-child(3) {position:relative;z-index:30;}
