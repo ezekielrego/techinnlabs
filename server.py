@@ -55,7 +55,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header('Content-Type',kind)
         self.send_header('Content-Length',str(len(data)))
-        if path.startswith('/downloads/') and path.endswith('.zip'):
+        if path.startswith('/downloads/') and path.endswith(('.zip','.md')):
             self.send_header('Content-Disposition','attachment; filename="'+Path(path).name+'"')
         self.send_header('X-Robots-Tag','noindex, nofollow')
         self.send_header('Cache-Control','no-cache' if path=='/' or path.startswith(('/ghost/','/brand/','/downloads/')) or 'javascript' in kind else 'public, max-age=86400')
