@@ -4,3 +4,11 @@ __pycache__/
 ghost-nime/
 
 downloads/
+
+# Local environments and credentials
+.venv/
+.env
+.env.*
+!.env.example
+*.pem
+*.key

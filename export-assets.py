@@ -18,7 +18,8 @@ def section(path):
         if key in path:return label
     return 'Shared icons / decorative UI'
 
-for p in sorted((ROOT/'cache').glob('*.json')):
+asset_metadata={p.name:p for directory in [ROOT/'public-assets',ROOT/'cache'] for p in directory.glob('*.json')}
+for p in sorted(asset_metadata.values(),key=lambda p:p.name):
     m=json.loads(p.read_text());src=p.with_suffix('');url=m['path'];parts=urlsplit(url);kind=m['type'].split(';')[0]
     if parts.path=='/_next/image':
         q=parse_qs(parts.query);name=Path(q.get('url',['image'])[0]).name

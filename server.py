@@ -7,6 +7,7 @@ import hashlib, json, mimetypes, threading, urllib.request, urllib.error
 ROOT=Path(__file__).parent
 CACHE=ROOT/'cache'
 CACHE.mkdir(exist_ok=True)
+PUBLIC_ASSETS=ROOT/'public-assets'
 locks={}
 guard=threading.Lock()
 
@@ -17,6 +18,10 @@ def fetch(path):
         body=CACHE/key
         meta=CACHE/(key+'.json')
         if body.exists() and meta.exists(): return body.read_bytes(),json.loads(meta.read_text())['type']
+        frozen_body=PUBLIC_ASSETS/key
+        frozen_meta=PUBLIC_ASSETS/(key+'.json')
+        if frozen_body.is_file() and frozen_meta.is_file():
+            return frozen_body.read_bytes(),json.loads(frozen_meta.read_text())['type']
         req=urllib.request.Request('https://huly.io'+path,headers={'User-Agent':'Mozilla/5.0','Accept':'*/*'})
         with urllib.request.urlopen(req,timeout=45) as r:
             data=r.read()

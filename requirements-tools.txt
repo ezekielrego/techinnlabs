@@ -1,0 +1,3 @@
+# Optional tooling only; server.py uses the Python standard library.
+beautifulsoup4>=4.12
+Pillow>=10.2

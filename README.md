@@ -1,31 +1,98 @@
-# Huly landing page review copy
+# Techinn Labs
 
-Local review of https://huly.io/ captured 2026-12-03. This contains the public rendered HTML and cached browser assets, including original compiled JavaScript, fonts, media, Rive animations, and WebAssembly. This is not Huly's original editable marketing source repository. The `hcengineering/platform` application stack is not running.
+The current Techinn Labs landing-page UI, served at [applications.co.zw](https://applications.co.zw/).
 
-The current copy preserves Huly branding and content for comparison. Huly copyright and branding remain attributed to Huly. This directory does not assign an open-source licence to their marketing assets. Assets must be replaced or reuse rights confirmed before shipping the Techinn-branded derivative.
+This repository preserves the UI as it is being customized, one approved edit at a time. It includes the mirrored hero, Techinn branding, approved navigation and headline, scrolling categories, the Ghost-Nime particle character, and minimal loaders for both hero animations.
 
-`server.py` serves on localhost:3109. Public assets are downloaded on their first request and then served from `cache/`; cached files do not require upstream access. Uncached assets require huly.io to remain available. `warm.py` preloads initial HTML/CSS/JavaScript/image assets. The original source HTML is `index.html`. The browser retains original client-side interactions. The CSP blocks external analytics and frames. Noindex headers prevent search indexing of the review copy.
+## Run locally
 
-The existing Nginx vhost proxies applications.co.zw to this server. systemd unit: `/etc/systemd/system/huly-landing.service`. Previous config: `/etc/nginx/backups/applications.co.zw.pre-huly.20261203.conf`. The previous Techinn template remains running on port 3108 and can be restored by changing the proxy target back to 3108.
+Requires **Python 3.10 or newer**. The prebuilt UI and particle data are included; running the site does not require installing Node dependencies or starting a database.
 
-Only the landing page is hosted here. Other page paths redirect to huly.io; Huly's product, account flows, and external services are not hosted locally.
+```bash
+git clone https://github.com/ezekielrego/techinnlabs.git
+cd techinnlabs
+python3 server.py
+```
 
-Run: `python3 server.py`. Preload: `python3 warm.py` (requires beautifulsoup4).
+Open **http://127.0.0.1:3109/**. Change the bind address or port in the final line of `server.py` if your environment requires a different preview address. Use a reverse proxy for public hosting.
 
-## Ghost-Nime hero character
+## What is included
 
-`ghost-nime/` is a separate, unmodified clone of https://github.com/ezekielrego/Ghost-Nime at `daf77c8b6e9b58cfb15adf705829aab2d867e2c7`. The integration copies only its model and particle renderer, shaders, and sampling logic into `ghost-integration/`. The source app's UI, React framework, and optional AI dependencies are not needed to render this layer.
+| Path | Purpose |
+| --- | --- |
+| `index.html` | The served landing-page document |
+| `hero-mirror.css` | Source of the hero mirroring styles embedded in the HTML |
+| `brand/` | Current and previous supplied logos, favicon, responsive header styling, approved copy and navigation layer |
+| `ghost/` | Served character bundle, geometry, styling, and animation loaders |
+| `ghost-integration/` | Editable TypeScript source and build configuration for the character integration |
+| `public-assets/` | Frozen copies of the original public browser assets, including fonts, images, videos, runtime code, Rive files, and WASM |
+| `public-assets-manifest.json` | Original URLs, cache keys, content types, sizes, and SHA-256 checksums for the frozen assets |
+| `server.py` | Small Python server with static routes and asset lookup |
+| `warm.py` | Optional asset preloading tool |
+| `export-assets.py` | Generates replacement-asset packs, a numbered preview page, and CSV/JSON manifests |
+| `handoffs/` | Downloadable task handoffs prepared during this project |
+| `THIRD_PARTY_NOTICES.md` | Asset origins and attribution |
 
-The character is mounted after the existing page initializes, on the dark left side of the mirrored hero, alongside the headline. Its canvas is transparent, masked at the edges, and placed below the readable hero copy and product preview. Pointer lighting and head movement are retained; reduced motion uses a static pose. Rendering pauses outside the viewport or while the document is hidden, caps hardware rendering near 30 fps, and limits pixel density.
+`public-assets/` is deliberately included so a new checkout has the captured rendering assets. Files use their original full URL's SHA-256 as a lookup key; adjacent JSON records identify their path and MIME type. The manifest provides a readable inventory.
 
-The sampling step is done once ahead of time; browsers load `ghost/particles.bin` rather than rebuilding the 66,000-point cloud. To rebuild with Node 22: `cd ghost-integration && npm ci && npm run build`. To regenerate particle data while the local landing service is running: `./node_modules/.bin/esbuild src/prepare.ts --bundle --platform=node --format=cjs --outfile=prepare.cjs && node prepare.cjs`. Placement and blending are in `ghost/ghost.css`; only `/ghost/` static assets are added to the server.
+The server checks ignored runtime `cache/` first, then the bundled snapshot. A previously unseen original asset can still be fetched from huly.io and cached. Captured local assets require no upstream download. The CSP blocks advertising trackers and external frames; it permits the existing page's required local scripts and optional runtime requests to unpkg.com.
 
-Minimal hero loaders are in `ghost/loaders.js` and `ghost/ghost.css`: a short blue light pulse for the beam video and a 24px particle ring (18px on mobile) for the hacker. They use independent readiness states and fade out without moving the layout. The beam stays ready across loop/pause events to avoid flicker; failed assets do not leave a permanent spinner. The ghost renderer signals readiness after it begins drawing. Reduced motion disables loader animation.
+## Current scope
 
-Header logo: the user-supplied https://files.catbox.moe/x9m06y.webp is stored unchanged in `brand/logo.webp`. `brand/logo.svg` embeds that image in a tighter viewport for header fitting; `brand/logo.css` sizes it for desktop and mobile, and `brand/logo.js` replaces only the header logo after hydration. The remaining navigation labels and hero text are unchanged pending the user's next edit.
+This is the landing-page UI. An application catalogue, published downloads, accounts, payment processing, and GitHub synchronization are not implemented. Primary navigation scrolls to the corresponding existing sections. Those sections will be customized in later steps, and several still contain the original demonstration content.
 
-Approved header/hero copy is in `brand/content.js`. It renames the desktop and mobile navigation, changes the hero headline/description/CTA, and replaces both scrolling category lists while preserving their animation. Primary actions scroll to existing app, community/video, and support sections; GitHub points to the `ezekielrego` profile associated with the repositories supplied in this session. Later page sections retain their original content for the user's subsequent edits.
+The original rendered Huly marketing page and browser scripts form the baseline. This is a captured-page customization layer, not Huly's original editable website source or its full application platform. Homepage-only links outside the customized primary navigation may still lead to Huly. No customer account or payment service is connected.
 
-The active icon now uses the user-supplied https://files.catbox.moe/exsu4z.webp, preserved unchanged in `brand/logo-new.webp`. The header wrapper and square favicon embed that image without editing its pixels. The previous logo source remains archived in `brand/logo.webp`.
+The active icon is preserved unchanged in `brand/logo-new.webp`; its source is recorded in the third-party notices. SVG wrappers fit that supplied image into the header and favicon. `brand/content.js` applies the approved copy after the original components initialize and updates both desktop and mobile navigation.
 
-`python3 export-assets.py` copies the cached public files and current local browser assets into `downloads/techinn-assets-2026-12-03/`, generates a numbered HTML preview and CSV/JSON manifest (dimensions, source URL, sizes, SHA-256), and builds full and images-only ZIPs. Exported asset bytes are preserved. Downloads are public under `/downloads/`, and ZIP responses use attachment headers. Generated packs are excluded from Git to avoid committing duplicated media; keep the directory when backing up this deployment.
+## Rebuild the hacker animation
+
+Use Node.js 22 and npm:
+
+```bash
+cd ghost-integration
+npm ci
+npm run build
+```
+
+This writes the browser bundle to `ghost/ghost.js`. It extracts the renderer and shaders from Ghost-Nime instead of running that source app's full React UI or optional AI dependencies.
+
+The 66,000-point geometry is precomputed in `ghost/particles.bin`, so browsers do not rebuild it from the model. To regenerate it, first start `server.py` in another terminal, then run from `ghost-integration/`:
+
+```bash
+./node_modules/.bin/esbuild src/prepare.ts --bundle --platform=node --format=cjs --outfile=prepare.cjs
+node prepare.cjs
+```
+
+Placement and blending are in `ghost/ghost.css`. The character sits left of the bright line at the headline's level. Rendering pauses out of view or when the document is hidden, limits pixel density, and caps hardware rendering near 30 fps. Reduced motion uses a static pose. Tiny independent loaders fade out when the hero video and character are ready.
+
+## Export files for replacement
+
+The optional export tools use Beautiful Soup and Pillow:
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-tools.txt
+.venv/bin/python export-assets.py
+```
+
+The export reads the bundled snapshot and any newer runtime cache. It copies asset bytes unchanged into `downloads/`, creates a numbered HTML preview with dimensions, and builds full and images-only ZIPs. Replacement files can be identified by their A### ID or original filename. Responsive variants are listed separately so a source image only needs to be replaced once.
+
+Generated downloads and ZIPs are excluded from Git. Regenerate them with the export command after cloning. To restore the separate handoff download:
+
+```bash
+mkdir -p downloads
+cp handoffs/dualentry-clone-instructions.md downloads/
+```
+
+The bundled source snapshot was captured starting 2026-12-03. Export filenames retain that snapshot date.
+
+## Deployment notes
+
+The existing deployment uses `huly-landing.service` on localhost port 3109, behind the `applications.co.zw` Nginx vhost. Local systemd, TLS, and Nginx configuration files are managed on the server and are not included here. Do not copy deployment assumptions onto another machine without checking its existing services.
+
+The served preview has `noindex, nofollow` headers. The prior site remains available on the original VPS for rollback; this repository does not change it or provision hosting automatically.
+
+## Attribution and licensing
+
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Third-party assets retain their existing rights and notices. This public repository does not assign a blanket open-source licence to the captured marketing assets or fonts.
