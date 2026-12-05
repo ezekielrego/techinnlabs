@@ -30,3 +30,7 @@ The SVG header and favicon wrappers embed the active image without editing its p
 The animated headline component, lettering texture, physics, and canvas renderer were supplied via https://github.com/ezekielrego/Techinnlabs-Milky at commit `d7d26a35d2a8be227c92a5f2cd0339677dc97ef6`. The integration uses that original component and renderer, with a separate mount entry point and scoped layout/button styling. The full source checkout remains local and excluded from this repository; the required component files and texture are included in `milky-integration/`.
 
 The isolated widget bundles React and React DOM 19.2.9 under their MIT licences. Copies of the package licences are included in `THIRD_PARTY_LICENSES/react-LICENSE.txt` and `THIRD_PARTY_LICENSES/react-dom-LICENSE.txt`.
+
+## Nunito (experimental /dev2 typography)
+- Source: https://github.com/google/fonts/tree/main/ofl/nunito
+- Variable font distributed under the SIL Open Font License 1.1; see `dev2/OFL-Nunito.txt` for copyright and full terms.

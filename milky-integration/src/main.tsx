@@ -7,11 +7,14 @@ function mount(){
  if(!image||document.querySelector('.milky-hero-stage'))return;
  const stage=document.createElement('div');stage.className='milky-hero-stage';
  const root=document.createElement('div');root.className='milky-hero-root';stage.append(root);
- image.insertAdjacentElement('afterend',stage);
+ const experimental=/^\/dev2\/?$/.test(location.pathname);
+ if(experimental)document.querySelector('.hero')!.append(stage);
+ else image.insertAdjacentElement('afterend',stage);
  const hero=document.querySelector<HTMLElement>('.hero')!;
  const boundary=createHeroCurve(hero,root);
  const alignCentered=()=>{
   if(!stage.isConnected)return;
+  if(experimental){boundary.update();return;}
   const offset=parseFloat(stage.style.getPropertyValue('--milk-center-x'))||0;
   const bounds=root.getBoundingClientRect();const heroBounds=hero.getBoundingClientRect();
   const originalCenter=bounds.left+bounds.width/2-offset;

@@ -14,12 +14,21 @@ async function loadParticles(): Promise<BustPointData> {
 import { startStageEngine } from './lib/stageEngine';
 
 async function mount() {
-  const hero = document.querySelector<HTMLElement>('.hero');
+  const experimental=/^\/dev2\/?$/.test(location.pathname);
+  const hero = experimental ? document.querySelector<HTMLElement>('main > section:last-child') : document.querySelector<HTMLElement>('.hero');
   if (!hero || hero.querySelector('.ghost-hero')) return;
   const layer = document.createElement('div');
   layer.className = 'ghost-hero';
   layer.setAttribute('aria-hidden', 'true');
-  hero.append(layer);
+  if(experimental){
+    const clock=hero.querySelector<HTMLSourceElement>('source[src*="/cta/clock"]')?.parentElement as HTMLVideoElement|null;
+    const holder=clock?.parentElement || hero.querySelector<HTMLElement>('.container > div.pointer-events-none');
+    if(!holder)return;
+    if(clock){clock.pause();clock.style.display='none';}
+    holder.classList.add('dev2-clock-holder');
+    layer.classList.add('ghost-footer');holder.append(layer);
+    hero.querySelectorAll<HTMLImageElement>('img[src*="cta-illustration"]').forEach(img=>img.style.display='none');
+  }else hero.append(layer);
   hero.dataset.ghostState = 'loading';
   try {
     const bustData = await loadParticles();
