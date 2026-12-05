@@ -262,6 +262,7 @@ export function startStageEngine({
     bustMaterial.uniforms.uRingRadius.value = metrics.ringRadius;
     lightMaterial.uniforms.uSize.value = 240 * dpr;
     dustMaterial.uniforms.uSize.value = 22 * dpr;
+    if (reducedMotion) renderer.render(scene, camera);
   };
 
   const handlePointer = (e: PointerEvent) => {

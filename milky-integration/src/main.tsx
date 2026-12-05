@@ -2,11 +2,23 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import LiquidMilkTypography from './components/LiquidMilkTypography';
 function mount(){
- const list=document.querySelector<HTMLElement>('.stay-productive > .container > ul');
- if(!list||list.querySelector('.milky-feature'))return;
- const feature=document.createElement('li');feature.className='milky-feature';
- const frame=document.createElement('div');frame.className='milky-feature-root';feature.append(frame);
- list.append(feature);
- createRoot(frame).render(<LiquidMilkTypography ariaLabel="Useful software. Built differently. Techinn Labs — interactive milky lettering"/>);
+ const image=document.querySelector<HTMLImageElement>('.hero img[src*="hero-illustration"]');
+ if(!image||document.querySelector('.milky-hero-stage'))return;
+ const stage=document.createElement('div');stage.className=image.className+' milky-hero-stage';
+ const light=document.createElement('div');light.className='milk-light-merge';light.setAttribute('aria-hidden','true');
+ light.innerHTML=`<svg viewBox="0 0 1024 569" preserveAspectRatio="none"><defs><linearGradient id="milk-beam-flow" x1="316" y1="0" x2="512" y2="520" gradientUnits="userSpaceOnUse"><stop stop-color="#f9f7ff"/><stop offset=".3" stop-color="#8295ff"/><stop offset="1" stop-color="#e9f4ff" stop-opacity=".2"/></linearGradient><filter id="milk-beam-blur"><feGaussianBlur stdDeviation="9"/></filter></defs><path class="milk-stream-halo" d="M316 0 C316 105 273 140 300 225 S365 430 512 520" stroke="url(#milk-beam-flow)" stroke-width="18" filter="url(#milk-beam-blur)" fill="none"/><path class="milk-stream" d="M316 0 C316 105 273 140 300 225 S365 430 512 520" stroke="url(#milk-beam-flow)" stroke-width="2" fill="none"/></svg>`;
+ stage.append(light);
+ const root=document.createElement('div');root.className='milky-hero-root';stage.append(root);
+ image.insertAdjacentElement('afterend',stage);
+ createRoot(root).render(<LiquidMilkTypography ariaLabel="Useful software. Built differently. Techinn Labs — interactive milky lettering and light-fed splash pool"/>);
+ let impactTimer=0;
+ const observer=new IntersectionObserver(([entry])=>stage.dataset.visible=String(entry.isIntersecting));observer.observe(stage);
+ const pulse=setInterval(()=>{
+  const video=document.querySelector<HTMLVideoElement>('.hero video');
+  if(document.hidden||stage.dataset.visible!=='true'||!video||video.paused||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  stage.classList.remove('milk-impact');void stage.offsetWidth;stage.classList.add('milk-impact');
+  impactTimer=window.setTimeout(()=>window.dispatchEvent(new Event('techinn:beam-impact')),1000);
+ },5000);
+ window.addEventListener('pagehide',event=>{if(!event.persisted){clearInterval(pulse);clearTimeout(impactTimer);observer.disconnect();}},{once:true});
 }
 setTimeout(mount,1600);

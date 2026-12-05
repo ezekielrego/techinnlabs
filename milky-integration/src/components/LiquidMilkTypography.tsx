@@ -100,6 +100,16 @@ export const LiquidMilkTypography: React.FC<LiquidMilkTypographyProps> = ({
     return () => observer.disconnect();
   }, []);
 
+  // The hero beam feeds a small ripple into the existing interactive pool.
+  useEffect(() => {
+    const impact = () => {
+      if (effectiveReducedMotion || document.hidden || !isVisibleRef.current) return;
+      triggerPoolSplash(simRef.current, POOL_CENTER_X - 120, POOL_CENTER_Y, 0.65);
+    };
+    window.addEventListener('techinn:beam-impact', impact);
+    return () => window.removeEventListener('techinn:beam-impact', impact);
+  }, [effectiveReducedMotion]);
+
   const clientToScene = (clientX: number, clientY: number): { x: number; y: number } | null => {
     const canvas = canvasRef.current;
     if (!canvas) return null;
