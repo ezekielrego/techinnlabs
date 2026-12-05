@@ -1,3 +1,4 @@
+import { createMilkAura, renderMilkAura, type MilkAura } from './milkAura';
 import {
   CrownSplash,
   DripState,
@@ -25,6 +26,7 @@ export const SMEAR_TEX_W = 768;
 export const SMEAR_TEX_H = 512;
 
 export interface MilkRenderResources {
+  aura: MilkAura;
   letterCanvas: HTMLCanvasElement;
   shadowedLetterCanvas: HTMLCanvasElement;
   compositeCanvas: HTMLCanvasElement;
@@ -97,6 +99,7 @@ export function createMilkRenderResources(letterImg: HTMLImageElement): MilkRend
   const smearShadowCtx = smearShadowCanvas.getContext('2d')!;
 
   return {
+    aura: createMilkAura(letterCanvas),
     letterCanvas,
     shadowedLetterCanvas,
     compositeCanvas,
@@ -1039,6 +1042,8 @@ export function renderMilkScene(
   ctx.save();
   ctx.translate(offsetX, offsetY);
   ctx.scale(scale, scale);
+
+  renderMilkAura(ctx, sim.time, res.aura);
 
   // 1. Subtle soft ground shadow under the milk pool for depth over non-black backgrounds
   const poolShadow = ctx.createRadialGradient(

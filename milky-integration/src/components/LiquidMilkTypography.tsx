@@ -254,6 +254,7 @@ export const LiquidMilkTypography: React.FC<LiquidMilkTypographyProps> = ({
         return;
       }
 
+      if (now - lastTimestamp < 32) return;
       const elapsed = Math.min((now - lastTimestamp) / 1000, 0.12);
       lastTimestamp = now;
 
@@ -433,6 +434,7 @@ export const LiquidMilkTypography: React.FC<LiquidMilkTypographyProps> = ({
     <div
       ref={containerRef}
       data-testid="liquid-milk-container"
+      data-light-mode="alpha-outline"
       data-motion-mode={effectiveReducedMotion ? 'reduced' : 'animated'}
       className={`relative w-full h-full select-none ${className}`}
       role="img"
