@@ -16,7 +16,7 @@ function mount(){
   const offset=parseFloat(stage.style.getPropertyValue('--milk-center-x'))||0;
   const bounds=root.getBoundingClientRect();const heroBounds=hero.getBoundingClientRect();
   const originalCenter=bounds.left+bounds.width/2-offset;
-  stage.style.setProperty('--milk-center-x',`${heroBounds.left+heroBounds.width/2-50-originalCenter}px`);
+  stage.style.setProperty('--milk-center-x',`${heroBounds.left+heroBounds.width/2-80-originalCenter}px`);
   const positioned=root.getBoundingClientRect();
   const beam=getComputedStyle(hero,'::before');
   const beamX=heroBounds.right-parseFloat(beam.left)-parseFloat(beam.width)/2;
