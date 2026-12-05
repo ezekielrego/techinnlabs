@@ -10,17 +10,25 @@ function mount(){
  stage.append(light);
  const root=document.createElement('div');root.className='milky-hero-root';stage.append(root);
  image.insertAdjacentElement('afterend',stage);
- const button=document.querySelector<HTMLElement>('.hero > .container > div:nth-child(3) a');
- const alignBelowButton=()=>{
-  if(!button||!stage.isConnected)return;
-  const offset=parseFloat(stage.style.getPropertyValue('--milk-offset'))||0;
-  const originalTop=stage.getBoundingClientRect().top-offset;
-  stage.style.setProperty('--milk-offset',`${button.getBoundingClientRect().bottom+24-originalTop}px`);
+ const hero=document.querySelector<HTMLElement>('.hero')!;
+ const alignCentered=()=>{
+  if(!stage.isConnected)return;
+  const offset=parseFloat(stage.style.getPropertyValue('--milk-center-x'))||0;
+  const bounds=root.getBoundingClientRect();const heroBounds=hero.getBoundingClientRect();
+  const originalCenter=bounds.left+bounds.width/2-offset;
+  stage.style.setProperty('--milk-center-x',`${heroBounds.left+heroBounds.width/2-originalCenter}px`);
+  const positioned=root.getBoundingClientRect();
+  const beam=getComputedStyle(hero,'::before');
+  const beamX=heroBounds.right-parseFloat(beam.left)-parseFloat(beam.width)/2;
+  const x=Math.max(0,Math.min(1024,(beamX-positioned.left)/positioned.width*1024));
+  const path=`M${x} 0 C${x} 105 ${x-37} 140 ${x-7} 225 S365 430 512 520`;
+  light.querySelectorAll('path').forEach(p=>p.setAttribute('d',path));
+  light.querySelector('linearGradient')?.setAttribute('x1',String(x));
  };
- alignBelowButton();
- const layout=new ResizeObserver(alignBelowButton);layout.observe(stage);if(button)layout.observe(button);
- const resize=()=>requestAnimationFrame(alignBelowButton);
- window.addEventListener('resize',resize);document.fonts.ready.then(alignBelowButton);
+ alignCentered();
+ const layout=new ResizeObserver(alignCentered);layout.observe(stage);
+ const resize=()=>requestAnimationFrame(alignCentered);
+ window.addEventListener('resize',resize);document.fonts.ready.then(alignCentered);
 
  createRoot(root).render(<LiquidMilkTypography ariaLabel="Useful software. Built differently. Techinn Labs — interactive milky lettering and light-fed splash pool"/>);
  let impactTimer=0;
