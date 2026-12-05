@@ -19,8 +19,7 @@
     }
     const hero=document.querySelector('.hero');
     if(!hero)return;
-    const headline=hero.querySelector('h1');
-    if(!headline?.dataset.milkyMounted)setText(headline,'Useful software. Built differently.');
+    setText(hero.querySelector('h1'),'Discover. Build. Share.');
     setText(hero.querySelector(':scope > .container > p'),'Free applications, clever shortcuts, and experimental tools. Discover what we’re building and help shape what comes next.');
     const cta=hero.querySelector(':scope > .container > div:nth-child(3) a');
     if(cta){cta.setAttribute('href','/#apps');setText(cta.querySelector('span'),'Explore Apps');}
