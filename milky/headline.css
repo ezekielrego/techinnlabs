@@ -24,3 +24,5 @@
 
 /* Remove the old hero caption and scrolling categories as a single unit. */
 .hero > .container > div:last-child {display:none!important;}
+
+.hero > .hero-dish-boundary {position:absolute;inset:0;width:100%;height:100%;z-index:26;pointer-events:none;overflow:visible;}
