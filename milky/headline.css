@@ -7,7 +7,7 @@
 @media(prefers-reduced-motion:reduce){.hero > .container > div:nth-child(3) a{transition:none}.hero > .container > div:nth-child(3) a:hover{transform:none}}
 /* Replace only the hero screenshot; retain its responsive position and the original falling light. */
 .hero img[src*="hero-illustration"] {display:none!important;}
-.hero .milky-hero-stage {position:absolute;left:93px;bottom:141px;width:calc(854px * .8984375);aspect-ratio:1380/1024;height:auto;transform:scaleX(-1) translateX(var(--milk-center-x,0px));z-index:25;border:0;border-radius:0;background:transparent;overflow:hidden;}
+.hero .milky-hero-stage {position:absolute;left:93px;bottom:141px;width:calc(854px * .8984375);aspect-ratio:1380/1024;height:auto;transform:scaleX(-1) translateX(var(--milk-center-x,0px)) translateY(-10px);z-index:25;border:0;border-radius:0;background:transparent;overflow:hidden;}
 .milky-hero-root {position:relative;width:111.304347826%;margin-left:-11.304347826%;height:100%;z-index:2;}
 .milky-hero-root [data-testid="liquid-milk-container"] {position:relative;width:100%;height:100%;user-select:none;}
 .milky-hero-root canvas {display:block;width:100%;height:100%;background:transparent;touch-action:pan-y;}
@@ -29,3 +29,6 @@
 
 /* Fade out the old screenshot rim baked into the beam video. The vertical light remains. */
 .hero video {mask-image:linear-gradient(to bottom,#000 42%,transparent 50%);-webkit-mask-image:linear-gradient(to bottom,#000 42%,transparent 50%);}
+
+/* Remove the old hero caption and scrolling categories as a single unit. */
+.hero > .container > div:last-child {display:none!important;}

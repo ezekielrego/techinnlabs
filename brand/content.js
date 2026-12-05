@@ -3,7 +3,6 @@
   window.__techinnCopyMounted=true;
   const labels={Pricing:'Explore Apps',Resources:'Roadmap & Resources',Download:'Videos','Star Us':'GitHub','Sign In':'Contribute','Sign Up':'Support Us'};
   const primaryLinks={'/pricing':'/#apps','/download':'/#videos','/login':'/#community','/signup':'/#support','https://github.com/hcengineering/platform':'https://github.com/ezekielrego'};
-  const categories=['Phone Utilities','Automation','Privacy & Security','Developer Tools','AI Experiments','Zimbabwean Solutions'];
   const setText=(node,value)=>{if(node&&node.textContent!==value)node.textContent=value;};
   function update(){
     for(const header of document.querySelectorAll('header,body > nav')){
@@ -23,7 +22,6 @@
     setText(hero.querySelector(':scope > .container > p'),'Free applications, clever shortcuts, and experimental tools. Discover what we’re building and help shape what comes next.');
     const cta=hero.querySelector(':scope > .container > div:nth-child(3) a');
     if(cta){cta.setAttribute('href','/#apps');setText(cta.querySelector('span'),'Explore Apps');}
-    hero.querySelectorAll('ul').forEach(ul=>Array.from(ul.children).forEach((li,i)=>{if(categories[i])setText(li,categories[i]);}));
     const anchors={'.stay-productive':'apps','.work-together':'videos','.source-of-truth':'roadmap','.knowledge':'documentation'};
     for(const [selector,id] of Object.entries(anchors)){const el=document.querySelector(selector);if(el)el.id=id;}
     const community=document.querySelector('.work-together h2');if(community)community.id='community';
