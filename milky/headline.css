@@ -7,7 +7,7 @@
 @media(prefers-reduced-motion:reduce){.hero > .container > div:nth-child(3) a{transition:none}.hero > .container > div:nth-child(3) a:hover{transform:none}}
 /* Replace only the hero screenshot; retain its responsive position and the original falling light. */
 .hero img[src*="hero-illustration"] {display:none!important;}
-.hero .milky-hero-stage {position:absolute;left:93px;bottom:141px;width:854px;aspect-ratio:3/2;height:auto;transform:scaleX(-1);z-index:25;border:0;border-radius:0;background:transparent;overflow:visible;}
+.hero .milky-hero-stage {position:absolute;left:93px;bottom:141px;width:854px;aspect-ratio:3/2;height:auto;transform:scaleX(-1) translateY(var(--milk-offset,0px));z-index:25;border:0;border-radius:0;background:transparent;overflow:visible;}
 .milky-hero-root {position:relative;width:100%;height:100%;z-index:2;}
 .milky-hero-root [data-testid="liquid-milk-container"] {position:relative;width:100%;height:100%;user-select:none;}
 .milky-hero-root canvas {display:block;width:100%;height:100%;background:transparent;touch-action:pan-y;}

@@ -10,6 +10,18 @@ function mount(){
  stage.append(light);
  const root=document.createElement('div');root.className='milky-hero-root';stage.append(root);
  image.insertAdjacentElement('afterend',stage);
+ const button=document.querySelector<HTMLElement>('.hero > .container > div:nth-child(3) a');
+ const alignBelowButton=()=>{
+  if(!button||!stage.isConnected)return;
+  const offset=parseFloat(stage.style.getPropertyValue('--milk-offset'))||0;
+  const originalTop=stage.getBoundingClientRect().top-offset;
+  stage.style.setProperty('--milk-offset',`${button.getBoundingClientRect().bottom+24-originalTop}px`);
+ };
+ alignBelowButton();
+ const layout=new ResizeObserver(alignBelowButton);layout.observe(stage);if(button)layout.observe(button);
+ const resize=()=>requestAnimationFrame(alignBelowButton);
+ window.addEventListener('resize',resize);document.fonts.ready.then(alignBelowButton);
+
  createRoot(root).render(<LiquidMilkTypography ariaLabel="Useful software. Built differently. Techinn Labs — interactive milky lettering and light-fed splash pool"/>);
  let impactTimer=0;
  const observer=new IntersectionObserver(([entry])=>stage.dataset.visible=String(entry.isIntersecting));observer.observe(stage);
@@ -19,6 +31,6 @@ function mount(){
   stage.classList.remove('milk-impact');void stage.offsetWidth;stage.classList.add('milk-impact');
   impactTimer=window.setTimeout(()=>window.dispatchEvent(new Event('techinn:beam-impact')),1000);
  },5000);
- window.addEventListener('pagehide',event=>{if(!event.persisted){clearInterval(pulse);clearTimeout(impactTimer);observer.disconnect();}},{once:true});
+ window.addEventListener('pagehide',event=>{if(!event.persisted){clearInterval(pulse);clearTimeout(impactTimer);observer.disconnect();layout.disconnect();window.removeEventListener('resize',resize);}},{once:true});
 }
 setTimeout(mount,1600);
