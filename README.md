@@ -96,3 +96,9 @@ The served preview has `noindex, nofollow` headers. The prior site remains avail
 ## Attribution and licensing
 
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Third-party assets retain their existing rights and notices. This public repository does not assign a blanket open-source licence to the captured marketing assets or fonts.
+
+## Milky headline
+
+The hero heading now mounts the `LiquidMilkTypography` component from the user-supplied [Techinnlabs-Milky](https://github.com/ezekielrego/Techinnlabs-Milky) repository. Its transparent lettering, drip simulation, smear interactions, and splash pool are kept in `milky-integration/src/`, with the served bundle and original texture in `milky/`. The isolated React root is mounted inside the existing headline after page initialization; the copy updater deliberately leaves that subtree alone.
+
+The component retains viewport/visibility pausing, responsive canvas sizing, selective touch handling, and reduced-motion rendering. `milky/headline.css` handles hero spacing and the ivory CTA styling. Rebuild with Node 22 using `cd milky-integration && npm ci && npm run build`. The prebuilt output is included for ordinary Python-only hosting.
